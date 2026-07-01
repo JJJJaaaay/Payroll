@@ -1,0 +1,30 @@
+export interface PayrollItem {
+  id?: string;
+  periodId: string;
+  employeeId: string;
+  employeeName: string;
+  basicSalary: number;
+  otPay: number;
+  nightDiffPay: number;
+  allowances: number;
+  holidayPay: number;
+  grossPay: number;
+  sss: number;
+  philhealth: number;
+  pagibig: number;
+  withholdingTax: number;
+  loanDeduction: number;
+  lateDeduction: number;
+  undertimeDeduction: number;
+  totalDeductions: number;
+  netPay: number;
+  attendanceDays: number;
+  lateMinutes: number;
+  undertimeMinutes: number;
+  otHours: number;
+  nightDiffHours: number;
+  status: 'draft' | 'approved' | 'rejected' | 'released';
+  approvedBy?: string;
+  approvedAt?: string;
+  releasedAt?: string;
+}

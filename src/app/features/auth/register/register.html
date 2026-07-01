@@ -1,0 +1,257 @@
+<div class="login-container">
+  <div class="left-side">
+    <div
+      class="bubble"
+      *ngFor="let bubble of bubbles"
+      [style.width.px]="bubble.size"
+      [style.height.px]="bubble.size"
+      [style.left.%]="bubble.left"
+      [style.top.%]="bubble.top"
+    ></div>
+    <div class="hero-content">
+      <h1>Register Noah's Payroll</h1>
+      <p class="subtitle">Complete your employee profile to get started</p>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <p-card header="Employee Registration">
+      <form [formGroup]="registerForm" #regForm="ngForm" (ngSubmit)="onRegister()">
+        <div class="form-row">
+          <div class="field">
+            <label>First Name <span class="required">*</span></label>
+            <input pInputText formControlName="firstName" autoCapitalize placeholder="Juan" />
+            <div
+              *ngIf="
+                registerForm.get('firstName')?.invalid &&
+                (registerForm.get('firstName')?.dirty || registerForm.get('firstName')?.touched)
+              "
+              class="p-error"
+            >
+              <small *ngIf="registerForm.get('firstName')?.errors?.['required']"
+                >First name required.</small
+              >
+              <small *ngIf="registerForm.get('firstName')?.errors?.['pattern']"
+                >Only letters (2-50).</small
+              >
+            </div>
+          </div>
+          <div class="field">
+            <label>Last Name <span class="required">*</span></label>
+            <input pInputText formControlName="lastName" autoCapitalize placeholder="Dela Cruz" />
+            <div
+              *ngIf="
+                registerForm.get('lastName')?.invalid &&
+                (registerForm.get('lastName')?.dirty || registerForm.get('lastName')?.touched)
+              "
+              class="p-error"
+            >
+              <small *ngIf="registerForm.get('lastName')?.errors?.['required']"
+                >Last name required.</small
+              >
+              <small *ngIf="registerForm.get('lastName')?.errors?.['pattern']"
+                >Only letters (2-50).</small
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Email <span class="required">*</span></label>
+          <input pInputText type="email" formControlName="email" placeholder="name@payroll.com" />
+          <div
+            *ngIf="
+              registerForm.get('email')?.invalid &&
+              (registerForm.get('email')?.dirty || registerForm.get('email')?.touched)
+            "
+            class="p-error"
+          >
+            <small *ngIf="registerForm.get('email')?.errors?.['required']">Email required.</small>
+            <small *ngIf="registerForm.get('email')?.errors?.['pattern']"
+              >Must be @payroll.com.</small
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Department <span class="required">*</span></label>
+            <select formControlName="department" class="p-inputtext custom-select">
+              <option value="" disabled selected>Select department</option>
+              <option *ngFor="let dept of departmentsList" [value]="dept.name">
+                {{ dept.name }}
+              </option>
+            </select>
+            <div
+              *ngIf="
+                registerForm.get('department')?.invalid &&
+                (registerForm.get('department')?.touched ||
+                  registerForm.get('department')?.dirty ||
+                  regForm.submitted)
+              "
+              class="p-error"
+            >
+              Department required.
+            </div>
+          </div>
+          <div class="field">
+            <label>Position <span class="required">*</span></label>
+            <select formControlName="position" class="p-inputtext custom-select">
+              <option value="" disabled selected>Select position</option>
+              <option *ngFor="let pos of positions" [value]="pos">{{ pos }}</option>
+            </select>
+            <div
+              *ngIf="
+                registerForm.get('position')?.invalid &&
+                (registerForm.get('position')?.touched || regForm.submitted)
+              "
+              class="p-error"
+            >
+              Position required.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Hire Date <span class="required">*</span></label>
+            <input pInputText type="date" formControlName="hireDate" />
+            <div
+              *ngIf="
+                registerForm.get('hireDate')?.invalid &&
+                (registerForm.get('hireDate')?.dirty ||
+                  registerForm.get('hireDate')?.touched ||
+                  regForm.submitted)
+              "
+              class="p-error"
+            >
+              <small *ngIf="registerForm.get('hireDate')?.errors?.['required']">Required.</small>
+              <small *ngIf="registerForm.get('hireDate')?.errors?.['future']"
+                >No future date.</small
+              >
+              <small *ngIf="registerForm.get('hireDate')?.errors?.['tooOld']"
+                >Not >80 years ago.</small
+              >
+            </div>
+          </div>
+          <div class="field">
+            <label>Basic Salary (₱) <span class="required">*</span></label>
+            <input
+              pInputText
+              type="number"
+              formControlName="basicSalary"
+              min="1"
+              max="500000"
+              (keydown)="preventInvalidSalaryKeys($event)"
+              placeholder="e.g., 25000"
+            />
+            <div
+              *ngIf="
+                registerForm.get('basicSalary')?.invalid &&
+                (registerForm.get('basicSalary')?.dirty ||
+                  registerForm.get('basicSalary')?.touched ||
+                  regForm.submitted)
+              "
+              class="p-error"
+            >
+              <small *ngIf="registerForm.get('basicSalary')?.errors?.['required']">Required.</small>
+              <small *ngIf="registerForm.get('basicSalary')?.errors?.['min']">Min ₱1.</small>
+              <small *ngIf="registerForm.get('basicSalary')?.errors?.['max']">Max ₱500,000.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Phone Number <span class="required">*</span></label>
+            <input
+              pInputText
+              formControlName="phoneNumber"
+              maxlength="11"
+              (keydown)="preventPhoneLetters($event)"
+              placeholder="09123456789"
+            />
+            <div
+              *ngIf="
+                registerForm.get('phoneNumber')?.invalid &&
+                (registerForm.get('phoneNumber')?.dirty ||
+                  registerForm.get('phoneNumber')?.touched ||
+                  regForm.submitted)
+              "
+              class="p-error"
+            >
+              <small *ngIf="registerForm.get('phoneNumber')?.errors?.['required']">Required.</small>
+              <small *ngIf="registerForm.get('phoneNumber')?.errors?.['pattern']"
+                >11 digits only.</small
+              >
+            </div>
+          </div>
+          <div class="field">
+            <label>Address</label>
+            <input pInputText formControlName="address" placeholder="Complete address" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Password <span class="required">*</span></label>
+            <p-password
+              formControlName="password"
+              [toggleMask]="true"
+              [feedback]="true"
+              placeholder="Create password"
+            ></p-password>
+            <div
+              *ngIf="
+                registerForm.get('password')?.invalid &&
+                (registerForm.get('password')?.dirty ||
+                  registerForm.get('password')?.touched ||
+                  regForm.submitted)
+              "
+              class="p-error"
+            >
+              Password required (min 6 chars).
+            </div>
+          </div>
+          <div class="field">
+            <label>Confirm Password <span class="required">*</span></label>
+            <p-password
+              formControlName="confirmPassword"
+              [toggleMask]="true"
+              [feedback]="false"
+              placeholder="Confirm password"
+            ></p-password>
+            <div
+              *ngIf="
+                registerForm.hasError('passwordMismatch') &&
+                (registerForm.get('confirmPassword')?.touched || regForm.submitted)
+              "
+              class="p-error"
+            >
+              Passwords do not match.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-buttons">
+          <button
+            pButton
+            type="submit"
+            label="Register"
+            class="p-button-primary"
+            icon="pi pi-user-plus"
+          ></button>
+          <button
+            pButton
+            type="button"
+            label="Cancel"
+            class="p-button-secondary"
+            icon="pi pi-times"
+            (click)="router.navigate(['/login'])"
+          ></button>
+        </div>
+        <div class="mt-2">Already have an account? <a routerLink="/login">Login here</a></div>
+      </form>
+    </p-card>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<div class="login-container">
+  <div class="left-side">
+    <div
+      class="bubble"
+      *ngFor="let bubble of bubbles"
+      [style.width.px]="bubble.size"
+      [style.height.px]="bubble.size"
+      [style.left.%]="bubble.left"
+      [style.top.%]="bubble.top"
+    ></div>
+    <div class="hero-content">
+      <h1>Register Noah's Payroll</h1>
+      <p class="subtitle">Streamline your payroll processes with our comprehensive solution</p>
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-icon">👥</span>
+          <span>Employee Management</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">💰</span>
+          <span>Payroll Processing</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📊</span>
+          <span>Reports & Analytics</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔒</span>
+          <span>Secure Access</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <p-card header="Welcome Back">
+      <form #form="ngForm" (ngSubmit)="onLogin()">
+        <div class="field">
+          <label for="username">Email Address</label>
+          <input
+            type="email"
+            id="username"
+            pInputText
+            [(ngModel)]="login.username"
+            name="username"
+            class="w-full"
+            #username="ngModel"
+            required
+            pattern="[a-z0-9\._%\+\-]+@[a-z0-9\.\-]+\.[a-z]{2,}$"
+            placeholder="Enter your email"
+          />
+          @if (username.invalid && (username.dirty || username.touched)) {
+            <small class="block p-error">
+              @if (username.hasError('required')) {
+                Email is required.
+              } @else if (username.hasError('pattern')) {
+                Please enter a valid email address.
+              }
+            </small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <p-password
+            [(ngModel)]="login.password"
+            name="password"
+            [toggleMask]="true"
+            [feedback]="false"
+            placeholder="Enter your password"
+            styleClass="w-full"
+            inputStyleClass="w-full"
+          ></p-password>
+          @if (!login.password && (passwordDirty || passwordTouched)) {
+            <small class="block p-error">Password is required.</small>
+          }
+        </div>
+
+        <button
+          pButton
+          type="submit"
+          label="Sign In"
+          class="w-full mt-4"
+          [disabled]="username.invalid || !login.password"
+        ></button>
+
+        <div class="mt-2">
+          Don't have an account?
+          <a routerLink="/register">Create Account</a>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</div>
